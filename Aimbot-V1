@@ -1,0 +1,433 @@
+-- ============================================================
+-- ZETGAMES SILENT AIM - KEY + KICK + UPDATE V2
+-- Key Valid: AzferModz
+-- Setelah key valid:
+-- 1. Muncul pesan "UPGRADE KE V2"
+-- 2. Link WhatsApp Channel otomatis disalin
+-- 3. User di-kick dengan pesan "UPDATE NEW CHEAT V2 CEK KOMUNITAS RESMI!!"
+-- Simulasi Akademik - Sandbox Environment
+-- ============================================================
+
+-- ==================== KEY SYSTEM ====================
+local VALID_KEY = "AzferModz"
+local KEY_WEBSITE = "https://arkaraffaza387-dotcom.github.io/Key-Zero/"
+local WHATSAPP_CHANNEL = "https://whatsapp.com/channel/0029Vb8STPh0VycODHqyol10"
+
+-- ==================== SERVICES ====================
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local StarterGui = game:GetService("StarterGui")
+
+-- ==================== FUNGSI AMAN ====================
+local function SafeCreate(className)
+    local success, result = pcall(function()
+        return Instance.new(className)
+    end)
+    if success then
+        return result
+    end
+    return nil
+end
+
+-- ==================== SCREEN GUI ====================
+local ScreenGui = SafeCreate("ScreenGui")
+ScreenGui.Name = "ZetGamesSilentAimV1"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+pcall(function()
+    ScreenGui.Parent = game.CoreGui
+end)
+
+if not ScreenGui.Parent then
+    pcall(function()
+        ScreenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+    end)
+end
+
+-- ==================== LAYAR HITAM ====================
+local BlackScreen = SafeCreate("Frame")
+BlackScreen.Parent = ScreenGui
+BlackScreen.Size = UDim2.new(1, 0, 1, 0)
+BlackScreen.Position = UDim2.new(0, 0, 0, 0)
+BlackScreen.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+BlackScreen.BackgroundTransparency = 0.5
+BlackScreen.BorderSizePixel = 0
+BlackScreen.Visible = true
+BlackScreen.ZIndex = 50
+
+-- ==================== KEY UI ====================
+local KeyFrame = SafeCreate("Frame")
+KeyFrame.Parent = ScreenGui
+KeyFrame.Size = UDim2.new(0, 350, 0, 300)
+KeyFrame.Position = UDim2.new(0.5, -175, 0.5, -150)
+KeyFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+KeyFrame.BorderColor3 = Color3.fromRGB(255, 0, 0)
+KeyFrame.BorderSizePixel = 3
+KeyFrame.Visible = true
+KeyFrame.Active = true
+KeyFrame.ZIndex = 100
+
+-- Title Bar
+local KeyTitleBar = SafeCreate("Frame")
+KeyTitleBar.Parent = KeyFrame
+KeyTitleBar.Size = UDim2.new(1, 0, 0, 45)
+KeyTitleBar.Position = UDim2.new(0, 0, 0, 0)
+KeyTitleBar.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+KeyTitleBar.BorderSizePixel = 0
+
+local KeyTitleText = SafeCreate("TextLabel")
+KeyTitleText.Parent = KeyTitleBar
+KeyTitleText.Size = UDim2.new(1, 0, 1, 0)
+KeyTitleText.BackgroundTransparency = 1
+KeyTitleText.Text = "🔐 ZETGAMES VERIFICATION"
+KeyTitleText.TextColor3 = Color3.fromRGB(255, 255, 255)
+KeyTitleText.TextSize = 16
+KeyTitleText.Font = Enum.Font.SourceSansBold
+
+-- Info Label
+local InfoLabel = SafeCreate("TextLabel")
+InfoLabel.Parent = KeyFrame
+InfoLabel.Size = UDim2.new(1, -30, 0, 25)
+InfoLabel.Position = UDim2.new(0, 15, 0, 100)
+InfoLabel.BackgroundTransparency = 1
+InfoLabel.Text = "Masukkan Key Untuk Aktivasi:"
+InfoLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+InfoLabel.TextSize = 13
+InfoLabel.Font = Enum.Font.SourceSans
+
+-- TextBox Key
+local KeyInput = SafeCreate("TextBox")
+KeyInput.Parent = KeyFrame
+KeyInput.Size = UDim2.new(1, -30, 0, 40)
+KeyInput.Position = UDim2.new(0, 15, 0, 130)
+KeyInput.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+KeyInput.BorderColor3 = Color3.fromRGB(255, 0, 0)
+KeyInput.BorderSizePixel = 2
+KeyInput.PlaceholderText = "Masukkan Key Disini..."
+KeyInput.PlaceholderColor3 = Color3.fromRGB(150, 150, 150)
+KeyInput.Text = ""
+KeyInput.TextColor3 = Color3.fromRGB(255, 255, 255)
+KeyInput.TextSize = 14
+KeyInput.Font = Enum.Font.SourceSans
+KeyInput.ZIndex = 101
+
+-- Status Label
+local StatusLabel = SafeCreate("TextLabel")
+StatusLabel.Parent = KeyFrame
+StatusLabel.Size = UDim2.new(1, -30, 0, 20)
+StatusLabel.Position = UDim2.new(0, 15, 0, 175)
+StatusLabel.BackgroundTransparency = 1
+StatusLabel.Text = ""
+StatusLabel.TextColor3 = Color3.fromRGB(255, 255, 0)
+StatusLabel.TextSize = 11
+StatusLabel.Font = Enum.Font.SourceSans
+
+-- Tombol Submit
+local SubmitButton = SafeCreate("TextButton")
+SubmitButton.Parent = KeyFrame
+SubmitButton.Size = UDim2.new(1, -30, 0, 40)
+SubmitButton.Position = UDim2.new(0, 15, 0, 200)
+SubmitButton.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+SubmitButton.BorderSizePixel = 0
+SubmitButton.Text = "🔓 AKTIVASI"
+SubmitButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+SubmitButton.TextSize = 14
+SubmitButton.Font = Enum.Font.SourceSansBold
+SubmitButton.ZIndex = 101
+
+-- Tombol Get Key
+local GetKeyButton = SafeCreate("TextButton")
+GetKeyButton.Parent = KeyFrame
+GetKeyButton.Size = UDim2.new(1, -30, 0, 30)
+GetKeyButton.Position = UDim2.new(0, 15, 0, 55)
+GetKeyButton.BackgroundColor3 = Color3.fromRGB(0, 100, 255)
+GetKeyButton.BorderSizePixel = 0
+GetKeyButton.Text = "🔑 GET KEY (BUKA BROWSER)"
+GetKeyButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+GetKeyButton.TextSize = 11
+GetKeyButton.Font = Enum.Font.SourceSansBold
+GetKeyButton.ZIndex = 101
+
+-- ==================== FUNGSI BUKA BROWSER ====================
+local function OpenBrowser(url)
+    pcall(function()
+        if setclipboard then
+            setclipboard(url)
+        end
+    end)
+    
+    pcall(function()
+        if syn and syn.request then
+            syn.request({
+                Url = url,
+                Method = "GET"
+            })
+        end
+    end)
+    
+    pcall(function()
+        game:GetService("StarterGui"):SetCore("SendNotification", {
+            Title = "🔑 GET KEY",
+            Text = "Buka browser: " .. url,
+            Duration = 10
+        })
+    end)
+end
+
+-- ==================== FUNGSI COPY LINK WHATSAPP ====================
+local function CopyWhatsAppLink()
+    -- Method 1: setclipboard
+    pcall(function()
+        setclipboard(WHATSAPP_CHANNEL)
+        print("[ZetGames] Link WhatsApp disalin ke clipboard!")
+    end)
+    
+    -- Method 2: writefile
+    pcall(function()
+        if writefile then
+            writefile("ZetGames_V2_Link.txt", WHATSAPP_CHANNEL)
+        end
+    end)
+    
+    -- Method 3: shared
+    pcall(function()
+        if shared then
+            shared.ZetGamesV2Link = WHATSAPP_CHANNEL
+        end
+    end)
+    
+    -- Notifikasi
+    pcall(function()
+        StarterGui:SetCore("SendNotification", {
+            Title = "📱 LINK DISALIN!",
+            Text = "Link WhatsApp Channel disalin ke perangkat!",
+            Duration = 10
+        })
+    end)
+end
+
+-- ==================== FUNGSI KICK PLAYER ====================
+local function KickPlayer()
+    -- Method 1: Kick langsung
+    local success1 = pcall(function()
+        LocalPlayer:Kick("UPDATE NEW CHEAT V2 CEK KOMUNITAS RESMI!!")
+    end)
+    
+    if success1 then
+        return true
+    end
+    
+    -- Method 2: Destroy
+    local success2 = pcall(function()
+        LocalPlayer:Destroy()
+    end)
+    
+    if success2 then
+        return true
+    end
+    
+    -- Method 3: Teleport
+    local success3 = pcall(function()
+        game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId, game.JobId, LocalPlayer)
+    end)
+    
+    if success3 then
+        return true
+    end
+    
+    -- Method 4: Kill character
+    local success4 = pcall(function()
+        if LocalPlayer.Character then
+            local humanoid = LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+            if humanoid then
+                humanoid.Health = 0
+            end
+        end
+    end)
+    
+    return success4
+end
+
+-- ==================== FUNGSI TAMPILKAN PESAN UPGRADE ====================
+local function ShowUpgradeMessage()
+    -- Hapus key frame
+    KeyFrame.Visible = false
+    BlackScreen.Visible = false
+    
+    -- Buat frame upgrade
+    local UpgradeFrame = SafeCreate("Frame")
+    UpgradeFrame.Parent = ScreenGui
+    UpgradeFrame.Size = UDim2.new(0, 400, 0, 280)
+    UpgradeFrame.Position = UDim2.new(0.5, -200, 0.5, -140)
+    UpgradeFrame.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+    UpgradeFrame.BorderColor3 = Color3.fromRGB(255, 150, 0)
+    UpgradeFrame.BorderSizePixel = 4
+    UpgradeFrame.Visible = true
+    UpgradeFrame.Active = true
+    UpgradeFrame.ZIndex = 300
+    
+    -- Title Bar
+    local UpgradeTitleBar = SafeCreate("Frame")
+    UpgradeTitleBar.Parent = UpgradeFrame
+    UpgradeTitleBar.Size = UDim2.new(1, 0, 0, 45)
+    UpgradeTitleBar.Position = UDim2.new(0, 0, 0, 0)
+    UpgradeTitleBar.BackgroundColor3 = Color3.fromRGB(255, 150, 0)
+    UpgradeTitleBar.BorderSizePixel = 0
+    
+    local UpgradeTitleText = SafeCreate("TextLabel")
+    UpgradeTitleText.Parent = UpgradeTitleBar
+    UpgradeTitleText.Size = UDim2.new(1, 0, 1, 0)
+    UpgradeTitleText.BackgroundTransparency = 1
+    UpgradeTitleText.Text = "⬆️ UPDATE TERSEDIA!"
+    UpgradeTitleText.TextColor3 = Color3.fromRGB(255, 255, 255)
+    UpgradeTitleText.TextSize = 18
+    UpgradeTitleText.Font = Enum.Font.SourceSansBold
+    
+    -- Logo Gurita
+    local UpgradeLogo = SafeCreate("Frame")
+    UpgradeLogo.Parent = UpgradeFrame
+    UpgradeLogo.Size = UDim2.new(0, 60, 0, 60)
+    UpgradeLogo.Position = UDim2.new(0.5, -30, 0, 55)
+    UpgradeLogo.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+    UpgradeLogo.BorderSizePixel = 0
+    UpgradeLogo.ZIndex = 301
+    
+    -- Mata Logo
+    local UpgradeEye1 = SafeCreate("Frame")
+    UpgradeEye1.Parent = UpgradeLogo
+    UpgradeEye1.Size = UDim2.new(0, 14, 0, 14)
+    UpgradeEye1.Position = UDim2.new(0.15, 0, 0.25, 0)
+    UpgradeEye1.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    UpgradeEye1.BorderSizePixel = 0
+    UpgradeEye1.ZIndex = 302
+    
+    local UpgradeEye2 = SafeCreate("Frame")
+    UpgradeEye2.Parent = UpgradeLogo
+    UpgradeEye2.Size = UDim2.new(0, 14, 0, 14)
+    UpgradeEye2.Position = UDim2.new(0.65, 0, 0.25, 0)
+    UpgradeEye2.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    UpgradeEye2.BorderSizePixel = 0
+    UpgradeEye2.ZIndex = 302
+    
+    -- Pesan Utama
+    local MainMessage = SafeCreate("TextLabel")
+    MainMessage.Parent = UpgradeFrame
+    MainMessage.Size = UDim2.new(1, -40, 0, 40)
+    MainMessage.Position = UDim2.new(0, 20, 0, 130)
+    MainMessage.BackgroundTransparency = 1
+    MainMessage.Text = "⬆️ UPGRADE KE V2!"
+    MainMessage.TextColor3 = Color3.fromRGB(255, 150, 0)
+    MainMessage.TextSize = 24
+    MainMessage.Font = Enum.Font.SourceSansBold
+    
+    -- Sub Pesan
+    local SubMessage = SafeCreate("TextLabel")
+    SubMessage.Parent = UpgradeFrame
+    SubMessage.Size = UDim2.new(1, -40, 0, 20)
+    SubMessage.Position = UDim2.new(0, 20, 0, 175)
+    SubMessage.BackgroundTransparency = 1
+    SubMessage.Text = "Cheat versi ini sudah kadaluarsa!"
+    SubMessage.TextColor3 = Color3.fromRGB(255, 255, 255)
+    SubMessage.TextSize = 13
+    SubMessage.Font = Enum.Font.SourceSans
+    
+    -- Info Link
+    local LinkInfo = SafeCreate("TextLabel")
+    LinkInfo.Parent = UpgradeFrame
+    LinkInfo.Size = UDim2.new(1, -40, 0, 20)
+    LinkInfo.Position = UDim2.new(0, 20, 0, 200)
+    LinkInfo.BackgroundTransparency = 1
+    LinkInfo.Text = "📱 Link Komunitas WhatsApp disalin otomatis!"
+    LinkInfo.TextColor3 = Color3.fromRGB(0, 255, 0)
+    LinkInfo.TextSize = 11
+    LinkInfo.Font = Enum.Font.SourceSans
+    
+    -- Countdown Label
+    local CountdownLabel = SafeCreate("TextLabel")
+    CountdownLabel.Parent = UpgradeFrame
+    CountdownLabel.Size = UDim2.new(1, -40, 0, 20)
+    CountdownLabel.Position = UDim2.new(0, 20, 0, 230)
+    CountdownLabel.BackgroundTransparency = 1
+    CountdownLabel.Text = "Keluar dari game dalam 5 detik..."
+    CountdownLabel.TextColor3 = Color3.fromRGB(255, 0, 0)
+    CountdownLabel.TextSize = 12
+    CountdownLabel.Font = Enum.Font.SourceSansBold
+end
+
+-- ==================== LOGIKA KEY ====================
+SubmitButton.MouseButton1Click:Connect(function()
+    local inputKey = KeyInput.Text
+    
+    if inputKey == VALID_KEY then
+        -- KEY VALID!
+        StatusLabel.Text = "✅ KEY VALID!"
+        StatusLabel.TextColor3 = Color3.fromRGB(0, 255, 0)
+        
+        print("[ZetGames] Key VALID! Proses upgrade ke V2...")
+        
+        -- 1. Copy link WhatsApp
+        CopyWhatsAppLink()
+        
+        -- 2. Tampilkan pesan upgrade
+        ShowUpgradeMessage()
+        
+        -- 3. Notifikasi
+        pcall(function()
+            StarterGui:SetCore("SendNotification", {
+                Title = "⬆️ UPDATE V2!",
+                Text = "Link komunitas disalin! Keluar dari game...",
+                Duration = 5
+            })
+        end)
+        
+        -- 4. Tunggu 5 detik
+        wait(5)
+        
+        -- 5. Kick player
+        print("[ZetGames] Kick player...")
+        KickPlayer()
+        
+    else
+        -- KEY SALAH
+        StatusLabel.Text = "❌ KEY SALAH!"
+        StatusLabel.TextColor3 = Color3.fromRGB(255, 50, 50)
+        
+        pcall(function()
+            StarterGui:SetCore("SendNotification", {
+                Title = "❌ KEY SALAH!",
+                Text = "Klik GET KEY untuk generate key!",
+                Duration = 3
+            })
+        end)
+    end
+end)
+
+-- ==================== GET KEY BUTTON ====================
+GetKeyButton.MouseButton1Click:Connect(function()
+    StatusLabel.Text = "🔗 Membuka browser..."
+    StatusLabel.TextColor3 = Color3.fromRGB(0, 255, 0)
+    OpenBrowser(KEY_WEBSITE)
+end)
+
+-- ==================== CLEANUP ====================
+script.Destroying:Connect(function()
+    ScreenGui:Destroy()
+end)
+
+-- ==================== NOTIFIKASI LOAD ====================
+print("=============================================")
+print("[ZetGames V1 -> V2 Upgrade System] LOADED!")
+print("[ZetGames] Masukkan key untuk verifikasi!")
+print("[ZetGames] Key valid akan diarahkan ke V2!")
+print("=============================================")
+
+pcall(function()
+    StarterGui:SetCore("SendNotification", {
+        Title = "🔐 ZetGames V1",
+        Text = "Masukkan key untuk verifikasi!",
+        Duration = 5
+    })
+end)
